@@ -1,0 +1,13 @@
+question,question_text,answer,query
+1,How many delivered orders are there after cleaning (all 16 weeks)?,316981,"orders.loc[orders[""status""].eq(""DELIVERED"")].shape[0]"
+2,"Net GMV by city since launch, ranked","Bengaluru: INR 32,119,888.75; Mumbai: INR 29,161,024.59; Gurugram: INR 17,013,914.02; Hyderabad: INR 16,812,980.89","since_launch.loc[status.isin([""DELIVERED"",""REFUNDED""])].groupby(""city"")[""gmv""].sum().sort_values(ascending=False)"
+3,Share of orders since launch that are night orders (%),17.40005315311895,"since_launch[""ist""].dt.hour.lt(4).mean() * 100"
+4,Average GMV of night and day orders since launch,Night: INR 475.08; Day: INR 575.30,"delivered.groupby(delivered[""ist""].dt.hour.lt(4))[""gmv""].mean()"
+5,On-time % for night and day orders since launch,Night: 80.31%; Day: 66.58%,"delivered.groupby(night)[""on_time""].mean() * 100"
+6,Contribution margin per order for night and day orders,Night: INR -21.52; Day: INR 97.17,net_revenue - rider_cost - packaging_cost - allocated_night_store_cost
+7,City with most negative contribution margin per night order,Hyderabad: INR -52.14,"unit_economics.loc[hour_band.eq(""00-04"")].groupby(""city"")[""contribution_margin_per_order""].mean().idxmin()"
+8,Night repeat rate (%),77.93524259423286,"night_order_counts.groupby(""customer_id"").size().ge(2).mean() * 100"
+9,Refund rate for night and day orders (%),Night: 3.71%; Day: 1.66%,refunded_gmv.abs().groupby(night).sum() / delivered_gmv.groupby(night).sum() * 100
+10,Duplicate order rows removed,3685,"valid_orders[""order_id""].duplicated(keep=""first"").sum()"
+11,Raw rows with UTC timestamps,102224,"raw_orders[""created_at""].astype(""string"").str.endswith((""Z"",""+00:00"")).sum()"
+12,Experiment night orders per assigned user and lift,Control: 0.712420; Free delivery: 0.814769; Lift: 14.37%,night_orders.groupby(experiment_group).size() / assigned_users.groupby(experiment_group).size()

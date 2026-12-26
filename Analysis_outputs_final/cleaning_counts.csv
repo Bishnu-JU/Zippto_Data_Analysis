@@ -1,0 +1,2 @@
+raw_rows,utc_rows,naive_rows,city_alias_rows,refund_negative_rows,raw_duplicate_order_ids,test_rows_removed,invalid_rows_removed,duplicate_rows_removed,cleaned_rows
+340249,102224,238025,102359,10128,7404,917,0,3685,335647

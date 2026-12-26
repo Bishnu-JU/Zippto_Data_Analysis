@@ -1,0 +1,8 @@
+issue,rows_affected,before_rows,after_rows,fix
+Test orders,917,340249,339332,Removed rows where is_test is true.
+City spelling/alias variants,102359,340249,335647,"Mapped Bombay, Bangalore, BLR, Gurgaon and Hyd variants to canonical cities."
+UTC timestamps,102224,340249,335647,"Parsed Z/+00:00 timestamps as UTC, then converted to IST for analysis."
+Naive timestamps,238025,340249,335647,Localized naive timestamps to Asia/Kolkata before converting to UTC.
+Refund rows with negative GMV,10128,340249,335647,Preserved negative refund rows; used absolute GMV for refund calculations.
+Duplicate order IDs,7404,339332,335647,Kept the first valid row for each order_id.
+Invalid rows,0,339332,339332,"Removed rows failing referential, status, numeric or timing validation."
